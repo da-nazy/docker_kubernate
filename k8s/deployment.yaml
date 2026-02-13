@@ -1,21 +1,26 @@
 apiVersion: apps/v1
 kind: Deployment
 metadata:
-  name: node-k8s-demo
+  creationTimestamp: null
+  labels:
+    app: node-docker-k8s-tutorial
+  name: node-docker-k8s-tutorial
 spec:
   replicas: 3
   selector:
     matchLabels:
-      app: node-k8s-demo
+      app: node-docker-k8s-tutorial
   strategy: {}
   template:
     metadata:
       creationTimestamp: null
       labels:
-        app: node-k8s-demo
+        app: node-docker-k8s-tutorial
     spec:
       containers:
-        - name: node-k8s-demo
-          image: dipeshlohar348/node-k8s-demo:1.0
-          ports:
-            - containerPort: 3000
+      - image: datableed/node-docker-k8s-tutorial:1.0
+        name: node-docker-k8s-tutorial
+        ports:
+           - containerPort: 3000
+        resources: {}
+status: {}
